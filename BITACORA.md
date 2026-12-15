@@ -11,7 +11,7 @@
 ## Etapas
 - [x] 0. Setup: repo, entorno, carga del dataset
 - [x] 1. Definición del problema y carga
-- [ ] 2. Limpieza y EDA
+- [x] 2. Limpieza y EDA
 - [ ] 3. Preprocesamiento y feature engineering
 - [ ] 4. Modelado y evaluación
 - [ ] 5. Conclusiones y recomendaciones
@@ -34,8 +34,22 @@
 - Hallazgos: 29.753 anuncios únicos (sin duplicados por id), 14.623 anfitriones, 47 barrios; 14 columnas 100% nulas; `price` viene como texto ("$186,530.00") y tiene 7,1% de nulos; reseñas ≈12% nulos.
 - Leakage detectado y a excluir en Etapa 3: `price_quote_total_price`, `price_quote_price_per_night`, `price_quote_raw`, `estimated_revenue_l365d`.
 
-### Pendientes para la Etapa 2
-- Convertir `price` a numérico y descartar filas sin precio (no imputar el target).
-- Eliminar columnas 100% nulas, identificadores/URLs y texto libre.
-- Extraer cantidad de baños de `bathrooms_text`; revisar tipos (fechas, booleanos "t"/"f").
-- Tratar outliers de precio y hacer al menos 3 gráficos interpretados.
+### Etapa 2 - Limpieza y EDA (15/12/2026)
+- Criterio anti-leakage: acá solo transformaciones que no aprenden de los datos. Imputación, escalado y encoding van en el Pipeline después del split (Etapa 4).
+- `price` convertido a número; descartadas 2.119 filas sin precio (7,1%). No se imputa el target.
+- Descartadas 37 columnas (14 vacías, 6 de leakage, 8 ids/URLs, 4 metadatos, 5 texto libre/datos personales) + `has_availability` por constante.
+- Tipos: booleanos t/f a 1/0, fechas de reseñas a datetime, `banos` y `bano_compartido` desde `bathrooms_text`, `tiene_licencia` desde `license`.
+- Duplicados: 31 filas idénticas (habitaciones de hotel publicadas por separado) eliminadas para no sobrerrepresentarlas ni repetirlas entre train y test.
+- Nulos: review_scores_*/first/last_review = 11,1%, coinciden 100% con anuncios sin reseñas. `reviews_per_month` = 0 por regla lógica. El resto se imputa en el Pipeline.
+- Outliers del target: umbrales fijos de negocio $10.000 a $1.500.000 por noche (181 filas, 0,66%). Arriba había precios de bloqueo de hasta $160M. No se usó IQR porque borraría ~8% de anuncios caros legítimos.
+- Outliers de predictoras: documentados, no se borran filas.
+- Dataset limpio: 27.422 filas x 53 columnas (`df`). Mediana $105.972, media $133.123.
+- 5 gráficos interpretados: distribución (lineal y log), precio por tipo de alojamiento, mediana por barrio, precio por capacidad y tipo, correlación de Spearman con el precio.
+- Hallazgos: precio asimétrico (modelar log); tipo de alojamiento y capacidad son lo más fuerte; Puerto Madero duplica la mediana; la reputación casi no se relaciona con el precio (Spearman < 0,15).
+
+### Pendientes para la Etapa 3
+- Elegir una variable por grupo redundante (`minimum_nights` y variantes, `calculated_host_listings_count*`, `availability_*`, `number_of_reviews*`).
+- Agrupar categorías raras de `property_type`; decidir barrio vs coordenadas.
+- Crear features: cantidad de amenities, antigüedad del anuncio / días desde la última reseña, indicador "sin reseñas".
+- Definir encoding (One-Hot para room_type y barrio) y escalado, todo dentro del Pipeline.
+- Target: log del precio (TransformedTargetRegressor o np.log1p con inversa al evaluar).
