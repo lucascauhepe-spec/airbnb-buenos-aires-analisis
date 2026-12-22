@@ -13,7 +13,7 @@
 - [x] 1. Definición del problema y carga
 - [x] 2. Limpieza y EDA
 - [x] 3. Preprocesamiento y feature engineering
-- [ ] 4. Modelado y evaluación
+- [x] 4. Modelado y evaluación
 - [ ] 5. Conclusiones y recomendaciones
 - [ ] 6. Revisión final (Restart & Run All, README, link de entrega)
 
@@ -56,7 +56,20 @@
 - `crear_preprocesador()`: numéricas (mediana + StandardScaler), asimétricas (mediana + log1p + StandardScaler), binarias (más frecuente), categóricas (más frecuente + OneHotEncoder min_frequency=30, handle_unknown="infrequent_if_exist"). No se recortan outliers de predictoras.
 - Target: log del precio con TransformedTargetRegressor en la Etapa 4.
 
-### Pendientes para la Etapa 4
-- Split train/test 80/20 con RANDOM_STATE; Pipeline(crear_preprocesador() + modelo) ajustado solo con train.
-- Baseline (mediana) vs Regresión Lineal vs Random Forest, con TransformedTargetRegressor (log / exp).
-- Métricas RMSE, MAE y R² en pesos; gráfico real vs predicho e importancia de variables.
+### Etapa 4 - Modelado y evaluación (22/12/2026)
+- Split 80/20 al azar con RANDOM_STATE = 42: 21.937 anuncios en train y 5.485 en test. Todo el preprocesamiento se ajusta dentro del Pipeline, solo con train.
+- Modelos entrenados sobre log(precio) con TransformedTargetRegressor; métricas en pesos sobre test:
+  - Baseline (mediana): MAE $57.325, RMSE $117.875, R² -0,05, error % mediano 30%.
+  - Regresión Lineal: MAE $40.017, RMSE $90.198, R² 0,38, error % mediano 21%.
+  - Random Forest (elegido): MAE $35.295, RMSE $83.128, R² 0,48, error % mediano 18%. Baja el MAE un 38% respecto del baseline.
+- Hiperparámetros del RF elegidos con GridSearchCV de 3 partes dentro de train (max_features = 0,33, min_samples_leaf = 1); modelo final con 300 árboles. Hay sobreajuste (R² 0,85 en train), se informa siempre el resultado de test.
+- Riesgo detectado: el 60% de los anuncios de test son de anfitriones con otros anuncios en train. Validación cruzada separando anfitriones (GroupKFold): el MAE del RF sube de $35k a $38k y el R² baja de 0,47 a 0,41. Sigue siendo el mejor modelo. Va como limitación en las conclusiones.
+- Dónde falla: funciona bien entre $50k y $200k (error mediano 14% a 19%); en los de más de $400k se queda corto (error mediano 48%).
+- Importancia por permutación (aumento del MAE por grupo): tamaño $21k, anfitrión y reglas $7k, equipamiento $6k, tipo de alojamiento $5k, ubicación $4k, reputación y antigüedad $2k.
+- Coeficientes de la lineal (asociación, no causa): lavavajillas +23%, aire +16%, jacuzzi +13%, cochera +10%, superhost +8%, baño compartido -23%.
+- 3 gráficos nuevos (6 a 8): error por modelo, real vs. predicho, importancia de variables.
+
+### Pendientes para la Etapa 5
+- Conclusiones: responder la pregunta principal (qué determina el precio y con qué precisión se estima).
+- Recomendaciones para anfitriones, inversores y la plataforma.
+- Limitaciones: foto de un momento, precio publicado y no cobrado, anfitriones nuevos, anuncios de lujo, variables que faltan. Mejoras futuras.
