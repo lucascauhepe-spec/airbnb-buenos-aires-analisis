@@ -78,6 +78,6 @@
 - Mejoras futuras: texto y fotos, distancias, varios relevamientos, Gradient Boosting y modelo de lujo, pasar de precio a ingresos.
 
 ### Pendientes para la Etapa 6 (revisión final)
-- Pegar las celdas de las Etapas 4 y 5 en el notebook, Restart & Run All y subirlo a GitHub.
-- Borrar los comentarios con notas personales que quedaron en celdas de código (secciones 1.5, 1.6, 2.8 y 4.7).
+- Pegar las celdas de la Etapa 5 en el notebook, Restart & Run All y subirlo a GitHub.
+- Borrar los comentarios con notas personales que quedaron en celdas de código (secciones 1.5, 1.6, 2.8 y 3.2).
 - Completar el README y probar el link de entrega (GitHub y Colab).
