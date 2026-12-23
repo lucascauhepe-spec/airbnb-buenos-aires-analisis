@@ -14,7 +14,7 @@
 - [x] 2. Limpieza y EDA
 - [x] 3. Preprocesamiento y feature engineering
 - [x] 4. Modelado y evaluación
-- [ ] 5. Conclusiones y recomendaciones
+- [x] 5. Conclusiones y recomendaciones
 - [ ] 6. Revisión final (Restart & Run All, README, link de entrega)
 
 ## Registro
@@ -69,7 +69,15 @@
 - Coeficientes de la lineal (asociación, no causa): lavavajillas +23%, aire +16%, jacuzzi +13%, cochera +10%, superhost +8%, baño compartido -23%.
 - 3 gráficos nuevos (6 a 8): error por modelo, real vs. predicho, importancia de variables.
 
-### Pendientes para la Etapa 5
-- Conclusiones: responder la pregunta principal (qué determina el precio y con qué precisión se estima).
-- Recomendaciones para anfitriones, inversores y la plataforma.
-- Limitaciones: foto de un momento, precio publicado y no cobrado, anfitriones nuevos, anuncios de lujo, variables que faltan. Mejoras futuras.
+### Etapa 5 - Conclusiones y recomendaciones (22/12/2026)
+- Respuesta a la pregunta principal: el tamaño es lo que más determina el precio; la reputación, lo que menos. El Random Forest se equivoca en promedio $35k por noche (38% menos que el baseline) y sirve como precio de referencia para el anuncio típico, no para propiedades de lujo.
+- Precio de referencia con rango: del 67% al 150% del precio estimado. Se calcula con los errores de validación cruzada por anfitrión dentro de train (percentiles 10 y 90) y se controla en test: contiene al 83% de los anuncios y al 78% de los de anfitriones nuevos.
+- Función `precio_de_referencia()` y ficha por anuncio: en test, 9% publica por debajo del rango y 8% por encima. Marca qué revisar, no afirma que el precio esté mal.
+- Recomendaciones para anfitriones, inversores y la plataforma, con el dato que respalda cada una. Primer paso sugerido: prueba controlada con un grupo de anfitriones.
+- Limitaciones: precio publicado y no cobrado, foto de septiembre de 2026, anfitriones nuevos, extremos de precio, variables que faltan, asociación y no causa.
+- Mejoras futuras: texto y fotos, distancias, varios relevamientos, Gradient Boosting y modelo de lujo, pasar de precio a ingresos.
+
+### Pendientes para la Etapa 6 (revisión final)
+- Pegar las celdas de la Etapa 5 en el notebook, Restart & Run All y subirlo a GitHub.
+- Borrar los comentarios con notas personales que quedaron en celdas de código (secciones 1.5, 1.6, 2.8 y 3.2).
+- Completar el README y probar el link de entrega (GitHub y Colab).
