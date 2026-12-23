@@ -15,7 +15,7 @@
 - [x] 3. Preprocesamiento y feature engineering
 - [x] 4. Modelado y evaluación
 - [x] 5. Conclusiones y recomendaciones
-- [ ] 6. Revisión final (Restart & Run All, README, link de entrega)
+- [x] 6. Revisión final (Restart & Run All, README, link de entrega)
 
 ## Registro
 ### Etapa 0 - Setup (11/12/2026)
@@ -83,7 +83,7 @@
 - Links probados sin iniciar sesión: el notebook abre en GitHub y en Colab.
 - README completo: problema, resultados, limitaciones, cómo correrlo y botón de Colab. Dos gráficos del notebook copiados en `img/`.
 - `requirements.txt`: `pywinpty` se instala solo en Windows (en Linux y Mac hacía fallar la instalación).
+- Correcciones finales de Lucas en el notebook: portada y sección 2.6 (mediana y reseñas de los precios extremos).
 
-### Pendientes para cerrar
-- Corregir dos celdas Markdown del notebook: la portada (recuadro vacío al final) y la interpretación de la sección 2.6 (mediana y reseñas de los precios extremos).
-- Entregar el link del notebook (fecha límite: 24/12/2026).
+### Pendiente
+- Entregar el link del notebook (fecha límite: 24/12/2026): https://github.com/lucascauhepe-spec/airbnb-buenos-aires-analisis/blob/main/analisis_airbnb_caba.ipynb

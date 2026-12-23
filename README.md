@@ -87,4 +87,4 @@ La ejecución completa tarda unos minutos. Con otras versiones de las librerías
 
 ## Autor
 
-**Lucas** · [GitHub](https://github.com/lucascauhepe-spec)
+**Lucas Cauhepé** · [GitHub](https://github.com/lucascauhepe-spec)
