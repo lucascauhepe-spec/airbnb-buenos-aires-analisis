@@ -77,7 +77,13 @@
 - Limitaciones: precio publicado y no cobrado, foto de septiembre de 2026, anfitriones nuevos, extremos de precio, variables que faltan, asociación y no causa.
 - Mejoras futuras: texto y fotos, distancias, varios relevamientos, Gradient Boosting y modelo de lujo, pasar de precio a ingresos.
 
-### Pendientes para la Etapa 6 (revisión final)
-- Pegar las celdas de la Etapa 5 en el notebook, Restart & Run All y subirlo a GitHub.
-- Borrar los comentarios con notas personales que quedaron en celdas de código (secciones 1.5, 1.6, 2.8 y 3.2).
-- Completar el README y probar el link de entrega (GitHub y Colab).
+### Etapa 6 - Revisión final (23/12/2026)
+- Notebook controlado contra la consigna: están las 5 secciones, 8 gráficos con título, ejes, leyenda e interpretación, split antes del preprocesamiento y métricas de regresión. Sin data leakage detectado.
+- Reproducibilidad: el notebook corrió completo sin errores en un entorno limpio con las versiones del proyecto. También con las versiones que publica Colab y descargando los datos desde GitHub: mismas conclusiones, con diferencias mínimas (MAE del Random Forest $35.352 en lugar de $35.295).
+- Links probados sin iniciar sesión: el notebook abre en GitHub y en Colab.
+- README completo: problema, resultados, limitaciones, cómo correrlo y botón de Colab. Dos gráficos del notebook copiados en `img/`.
+- `requirements.txt`: `pywinpty` se instala solo en Windows (en Linux y Mac hacía fallar la instalación).
+
+### Pendientes para cerrar
+- Corregir dos celdas Markdown del notebook: la portada (recuadro vacío al final) y la interpretación de la sección 2.6 (mediana y reseñas de los precios extremos).
+- Entregar el link del notebook (fecha límite: 24/12/2026).
